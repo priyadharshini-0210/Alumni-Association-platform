@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEC Alumni Association Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to GEC Alumni Platform</h2>
+            </div>
+            <div class="modal-body">
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active">
+                    <h3>Login</h3>
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <p class="auth-switch">
+                        Don't have an account? 
+                        <a href="#" onclick="showRegisterForm()">Register here</a>
+                    </p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form">
+                    <h3>Register</h3>
+                    <div class="form-group">
+                        <input type="text" id="registerName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="registerEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="registerPassword" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="registerRole" required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="alumni">Alumni</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="registerDegree" placeholder="Degree/Branch" required>
+                    </div>
+                    <div id="graduationYearGroup" class="form-group" style="display:none;">
+                        <input type="text" id="registerGraduationYear" placeholder="Graduation Year">
+                    </div>
+                    <div id="currentYearGroup" class="form-group" style="display:none;">
+                        <select id="registerCurrentYear">
+                            <option value="">Select Current Year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <p class="auth-switch">
+                        Already have an account? 
+                        <a href="#" onclick="showLoginForm()">Login here</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app-container" style="display:none;">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>GEC Alumni</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-view="profile">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="#" class="nav-item" data-view="events">
+                    <i class="fas fa-calendar"></i> Events
+                </a>
+                <a href="#" class="nav-item" data-view="messages">
+                    <i class="fas fa-comments"></i> Messages
+                </a>
+                <a href="#" class="nav-item" data-view="network">
+                    <i class="fas fa-users"></i> Network
+                </a>
+            </div>
+            <div class="nav-user">
+                <span id="userName">Loading...</span>
+                <button onclick="logout()" class="btn btn-outline">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboardView" class="view active">
+                <div class="dashboard">
+                    <h1>Welcome to GEC Alumni Platform</h1>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Members</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar"></i>
+                            <h3 id="totalEvents">0</h3>
+                            <p>Events</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-comments"></i>
+                            <h3 id="totalPosts">0</h3>
+                            <p>Posts</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3 id="totalAlumni">0</h3>
+                            <p>Alumni</p>
+                        </div>
+                    </div>
+
+                    <div class="feed">
+                        <h2>Recent Activity</h2>
+                        <div id="recentPosts" class="posts-container">
+                            <!-- Posts will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile View -->
+            <div id="profileView" class="view">
+                <div class="profile-container">
+                    <h1>My Profile</h1>
+                    <div id="profileContent">
+                        <!-- Profile content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events View -->
+            <div id="eventsView" class="view">
+                <div class="events-container">
+                    <h1>Events & Webinars</h1>
+                    <div id="eventsContent">
+                        <!-- Events content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages View -->
+            <div id="messagesView" class="view">
+                <div class="messages-container">
+                    <h1>Messages</h1>
+                    <div id="messagesContent">
+                        <!-- Messages content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network View -->
+            <div id="networkView" class="view">
+                <div class="network-container">
+                    <h1>Alumni Network</h1>
+                    <div id="networkContent">
+                        <!-- Network content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
